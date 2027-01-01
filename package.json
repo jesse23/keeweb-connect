@@ -1,6 +1,6 @@
 {
     "name": "keeweb-connect",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "KeeWeb Connect: Chrome (MV3) autofill extension for KeeWeb (unofficial fork)",
     "private": true,
     "engines": {
