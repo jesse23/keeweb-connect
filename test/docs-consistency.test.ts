@@ -23,22 +23,20 @@ describe('versions', () => {
 
 describe('README keyboard shortcuts table', () => {
     const readme = fs.readFileSync('README.md', 'utf8');
-    const rows = new Map<string, string>();
-    for (const m of readme.matchAll(/^\|\s*`([a-z-]+)`\s*\|[^|]*\|([^|]*)\|/gm)) {
-        rows.set(m[1], m[2].trim());
+    const rows = new Map<string, { default: string; mac: string }>();
+    for (const m of readme.matchAll(/^\|\s*`([a-z-]+)`\s*\|[^|]*\|([^|]*)\|([^|]*)\|/gm)) {
+        rows.set(m[1], { default: m[2].trim(), mac: m[3].trim() });
     }
 
     it('lists every manifest command', () => {
         expect([...rows.keys()].sort()).toEqual(Object.keys(manifest.commands).sort());
     });
 
-    it.each(Object.entries(manifest.commands))('matches the default key of %s', (name, cmd) => {
-        const key = cmd.suggested_key?.default;
-        const cell = rows.get(name) ?? '';
-        if (key) {
-            expect(cell).toContain(`\`${key}\``);
-        } else {
-            expect(cell).toMatch(/unbound/);
-        }
+    it.each(Object.entries(manifest.commands))('matches the suggested keys of %s', (name, cmd) => {
+        const cell = (key?: string) => (key ? `\`${key}\`` : 'unbound');
+        expect(rows.get(name)).toEqual({
+            default: cell(cmd.suggested_key?.default),
+            mac: cell(cmd.suggested_key?.mac)
+        });
     });
 });

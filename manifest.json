@@ -28,18 +28,10 @@
     "default_locale": "en_US",
     "commands": {
         "submit-auto": {
-            "description": "__MSG_cmdSubmitAuto__",
-            "suggested_key": {
-                "default": "Ctrl+Shift+U",
-                "mac": "Command+Shift+U"
-            }
+            "description": "__MSG_cmdSubmitAuto__"
         },
         "submit-username-password": {
-            "description": "__MSG_cmdSubmitUsernamePassword__",
-            "suggested_key": {
-                "default": "Ctrl+Shift+Y",
-                "mac": "Command+Shift+Y"
-            }
+            "description": "__MSG_cmdSubmitUsernamePassword__"
         },
         "insert-username-password": {
             "description": "__MSG_cmdInsertUsernamePassword__"
@@ -48,23 +40,27 @@
             "description": "__MSG_cmdSubmitUsername__"
         },
         "insert-username": {
-            "description": "__MSG_cmdInsertUsername__"
-        },
-        "submit-password": {
-            "description": "__MSG_cmdSubmitPassword__",
+            "description": "__MSG_cmdInsertUsername__",
             "suggested_key": {
-                "default": "Ctrl+Shift+K",
-                "mac": "Command+Shift+K"
+                "default": "Ctrl+Shift+7",
+                "mac": "Command+Shift+7"
             }
         },
+        "submit-password": {
+            "description": "__MSG_cmdSubmitPassword__"
+        },
         "insert-password": {
-            "description": "__MSG_cmdInsertPassword__"
+            "description": "__MSG_cmdInsertPassword__",
+            "suggested_key": {
+                "default": "Ctrl+Shift+8",
+                "mac": "Command+Shift+8"
+            }
         },
         "insert-otp": {
             "description": "__MSG_cmdInsertOtp__",
             "suggested_key": {
                 "default": "Ctrl+Shift+L",
-                "mac": "Command+Shift+L"
+                "mac": "Command+Shift+9"
             }
         },
         "insert-other": {

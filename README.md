@@ -36,22 +36,22 @@ The extension opens (or reuses) a tab with that URL and talks to it through the 
 
 ## Keyboard shortcuts
 
-Four commands have a suggested default (Cmd instead of Ctrl on macOS); Chrome leaves a suggested key
-unbound if another extension or the browser already uses it. Assign or change any of them at
-`chrome://extensions/shortcuts` (find KeeWeb Connect, click the pencil next to a command, press the
-key combination). More in [docs/shortcuts.md](docs/shortcuts.md).
+Three commands have a suggested default; Chrome leaves a suggested key unbound if another extension
+or the browser already uses it. Assign or change any of them at `chrome://extensions/shortcuts`
+(find KeeWeb Connect, click the pencil next to a command, press the key combination). More in
+[docs/shortcuts.md](docs/shortcuts.md).
 
-| Command                    | Action                         | Default shortcut |
-| -------------------------- | ------------------------------ | ---------------- |
-| `submit-auto`              | Submit the form automatically  | `Ctrl+Shift+U`   |
-| `submit-username-password` | Submit username and password   | `Ctrl+Shift+Y`   |
-| `insert-username-password` | Insert username and password   | unbound          |
-| `submit-username`          | Submit username                | unbound          |
-| `insert-username`          | Insert username                | unbound          |
-| `submit-password`          | Submit password                | `Ctrl+Shift+K`   |
-| `insert-password`          | Insert password                | unbound          |
-| `insert-otp`               | Insert one-time code           | `Ctrl+Shift+L`   |
-| `insert-other`             | Choose another field in KeeWeb | unbound          |
+| Command                    | Action                         | Windows / Linux | macOS             |
+| -------------------------- | ------------------------------ | --------------- | ----------------- |
+| `submit-auto`              | Submit the form automatically  | unbound         | unbound           |
+| `submit-username-password` | Submit username and password   | unbound         | unbound           |
+| `insert-username-password` | Insert username and password   | unbound         | unbound           |
+| `submit-username`          | Submit username                | unbound         | unbound           |
+| `insert-username`          | Insert username                | `Ctrl+Shift+7`  | `Command+Shift+7` |
+| `submit-password`          | Submit password                | unbound         | unbound           |
+| `insert-password`          | Insert password                | `Ctrl+Shift+8`  | `Command+Shift+8` |
+| `insert-otp`               | Insert one-time code           | `Ctrl+Shift+L`  | `Command+Shift+9` |
+| `insert-other`             | Choose another field in KeeWeb | unbound         | unbound           |
 
 ## Development
 

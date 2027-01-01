@@ -6,7 +6,7 @@ describe('manifest.json', () => {
         manifest_version: number;
         background: unknown;
         key?: string;
-        commands: Record<string, { suggested_key?: { default?: string } }>;
+        commands: Record<string, { suggested_key?: Record<string, string> }>;
     };
 
     it('is a Manifest V3 service-worker extension', () => {
@@ -18,7 +18,14 @@ describe('manifest.json', () => {
         expect(manifest.key).toBeUndefined();
     });
 
-    it('declares a default shortcut for submit-auto', () => {
-        expect(manifest.commands['submit-auto'].suggested_key?.default).toBeTruthy();
+    it('suggests exactly these shortcuts', () => {
+        const keys = Object.entries(manifest.commands)
+            .filter(([, command]) => command.suggested_key)
+            .map(([name, command]) => [name, command.suggested_key]);
+        expect(Object.fromEntries(keys)).toEqual({
+            'insert-username': { default: 'Ctrl+Shift+7', mac: 'Command+Shift+7' },
+            'insert-password': { default: 'Ctrl+Shift+8', mac: 'Command+Shift+8' },
+            'insert-otp': { default: 'Ctrl+Shift+L', mac: 'Command+Shift+9' }
+        });
     });
 });
